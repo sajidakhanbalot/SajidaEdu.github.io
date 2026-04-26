@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn With Sajida – AI Education Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-logo">LWS</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
+    <div class="preloader-text" id="preloaderText">Preparing your learning journey...</div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <span class="logo-icon">⚡</span>
+      <span>Learn <em>With</em> Sajida</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#courses" class="nav-link">Courses</a></li>
+      <li><a href="#ai-tutor" class="nav-link">AI Tutor</a></li>
+      <li><a href="#lessons" class="nav-link">Lessons</a></li>
+      <li><a href="#quiz" class="nav-link">Quiz</a></li>
+      <li><a href="#community" class="nav-link">Community</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openModal('login')">Login</button>
+      <button class="btn-primary" onclick="openModal('signup')">Start Free</button>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>🚀 New: Deep Learning Module Now Live</span>
+    </div>
+    <h1 class="hero-title">
+      Master <span class="gradient-text">Artificial Intelligence</span>
+      <br>The Way Your Brain
+      <br><em>Actually Learns</em>
+    </h1>
+    <p class="hero-desc">
+      No jargon. No boring textbooks. Just crystal-clear AI concepts explained through real-life stories, interactive demos, and a personal AI tutor that understands you.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-hero" onclick="openModal('signup')">
+        <span>Begin Learning Free</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-hero-outline" onclick="scrollTo('courses')">
+        <span>▶ Explore Courses</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>12,400+</strong><span>Students</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>98%</strong><span>Satisfaction</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>42</strong><span>Lessons</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><strong>Free</strong><span>Forever</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-items">
+      <span>Machine Learning</span><span>·</span>
+      <span>Neural Networks</span><span>·</span>
+      <span>Deep Learning</span><span>·</span>
+      <span>Natural Language Processing</span><span>·</span>
+      <span>Computer Vision</span><span>·</span>
+      <span>Reinforcement Learning</span><span>·</span>
+      <span>Generative AI</span><span>·</span>
+      <span>Prompt Engineering</span><span>·</span>
+      <span>Machine Learning</span><span>·</span>
+      <span>Neural Networks</span><span>·</span>
+      <span>Deep Learning</span><span>·</span>
+      <span>Natural Language Processing</span><span>·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WHY SECTION ============ -->
+<section class="why-section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why Learn With Sajida?</span>
+      <h2>AI Education, <em>Reimagined</em></h2>
+      <p>We believe every student deserves to understand AI — not just engineers.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🧠</div>
+        <h3>Real-Life Examples</h3>
+        <p>Every concept explained with everyday analogies. Neural networks through recipes. ML through Netflix recommendations. You already know more than you think.</p>
+      </div>
+      <div class="why-card featured">
+        <div class="why-icon">🤖</div>
+        <h3>Personal AI Tutor</h3>
+        <p>Ask anything, anytime. Your built-in AI tutor answers in plain language, never judges, and adapts to your level — from beginner to advanced.</p>
+        <div class="why-badge">Most Loved Feature</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Learn in 10 Minutes</h3>
+        <p>Bite-sized lessons designed for busy students. Master one concept completely before moving to the next. No overwhelm, just progress.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>Instant Feedback</h3>
+        <p>Interactive quizzes after every lesson with detailed explanations. Know exactly where you stand and what to improve next.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌐</div>
+        <h3>Community Learning</h3>
+        <p>Join thousands of students discussing concepts, sharing projects, and helping each other. Learning together beats learning alone.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📱</div>
+        <h3>Learn Anywhere</h3>
+        <p>Fully responsive on every device. Study on your phone during commute, tablet at café, desktop at home. Your progress syncs everywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Learning Paths</span>
+      <h2>Choose Your <em>AI Journey</em></h2>
+      <p>Structured courses from absolute beginner to advanced practitioner</p>
+    </div>
+    <div class="course-tabs">
+      <button class="tab-btn active" onclick="filterCourses('all')">All</button>
+      <button class="tab-btn" onclick="filterCourses('beginner')">Beginner</button>
+      <button class="tab-btn" onclick="filterCourses('intermediate')">Intermediate</button>
+      <button class="tab-btn" onclick="filterCourses('advanced')">Advanced</button>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+
+      <div class="course-card" data-level="beginner">
+        <div class="course-cover" style="--hue:210">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Beginner</span>
+          <div class="course-icon">🤖</div>
+        </div>
+        <div class="course-body">
+          <h3>What is AI? A Human Guide</h3>
+          <p>Start from zero. Understand what AI actually is using examples from your daily life — Google Maps, Spotify, your phone keyboard.</p>
+          <div class="course-meta">
+            <span>📚 8 Lessons</span>
+            <span>⏱ 2 Hours</span>
+            <span>🆓 Free</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('ai-basics')">Start Course →</button>
+        </div>
+      </div>
+
+      <div class="course-card" data-level="beginner">
+        <div class="course-cover" style="--hue:150">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Beginner</span>
+          <div class="course-icon">🧮</div>
+        </div>
+        <div class="course-body">
+          <h3>Machine Learning Without Math Fear</h3>
+          <p>Demystify machine learning. See how computers learn patterns the same way you learned to recognize a dog — through examples.</p>
+          <div class="course-meta">
+            <span>📚 10 Lessons</span>
+            <span>⏱ 3 Hours</span>
+            <span>🆓 Free</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('ml-basics')">Start Course →</button>
+        </div>
+      </div>
+
+      <div class="course-card" data-level="intermediate">
+        <div class="course-cover" style="--hue:280">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Intermediate</span>
+          <div class="course-icon">🧠</div>
+        </div>
+        <div class="course-body">
+          <h3>Neural Networks Explained</h3>
+          <p>Understand how artificial brains work. We'll build intuition using the analogy of how human neurons fire and connect.</p>
+          <div class="course-meta">
+            <span>📚 12 Lessons</span>
+            <span>⏱ 4 Hours</span>
+            <span>⭐ Popular</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('neural-nets')">Start Course →</button>
+        </div>
+      </div>
+
+      <div class="course-card" data-level="intermediate">
+        <div class="course-cover" style="--hue:30">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Intermediate</span>
+          <div class="course-icon">💬</div>
+        </div>
+        <div class="course-body">
+          <h3>NLP: Teaching Computers Language</h3>
+          <p>How does ChatGPT understand you? Explore Natural Language Processing through WhatsApp auto-replies and Google Translate.</p>
+          <div class="course-meta">
+            <span>📚 10 Lessons</span>
+            <span>⏱ 3.5 Hours</span>
+            <span>🔥 Trending</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('nlp')">Start Course →</button>
+        </div>
+      </div>
+
+      <div class="course-card" data-level="advanced">
+        <div class="course-cover" style="--hue:330">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Advanced</span>
+          <div class="course-icon">🎨</div>
+        </div>
+        <div class="course-body">
+          <h3>Generative AI & Prompt Engineering</h3>
+          <p>Master the art of talking to AI. Learn how DALL-E, Stable Diffusion, and ChatGPT generate content — and how to control them.</p>
+          <div class="course-meta">
+            <span>📚 14 Lessons</span>
+            <span>⏱ 5 Hours</span>
+            <span>🆕 New</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('genai')">Start Course →</button>
+        </div>
+      </div>
+
+      <div class="course-card" data-level="advanced">
+        <div class="course-cover" style="--hue:60">
+          <div class="cover-pattern"></div>
+          <span class="course-level">Advanced</span>
+          <div class="course-icon">👁️</div>
+        </div>
+        <div class="course-body">
+          <h3>Computer Vision Masterclass</h3>
+          <p>How do self-driving cars see the world? Explore how machines analyze images using your phone's Face ID as the starting point.</p>
+          <div class="course-meta">
+            <span>📚 11 Lessons</span>
+            <span>⏱ 4 Hours</span>
+            <span>💎 Premium</span>
+          </div>
+          <div class="course-progress-bar">
+            <div class="progress-fill" style="width:0%"></div>
+          </div>
+          <button class="btn-course" onclick="openLesson('cv')">Start Course →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI TUTOR ============ -->
+<section class="tutor-section" id="ai-tutor">
+  <div class="container">
+    <div class="tutor-layout">
+      <div class="tutor-info">
+        <span class="section-tag">Built-in AI Tutor</span>
+        <h2>Your Personal <em>AI Teacher</em> — Available 24/7</h2>
+        <p>Stuck on a concept? Just ask. Sajida's AI tutor breaks down complex topics using examples that make sense to YOU. No judgment. No wrong questions.</p>
+        <ul class="tutor-features">
+          <li><span>✓</span> Explains concepts in plain language</li>
+          <li><span>✓</span> Gives real-world analogies</li>
+          <li><span>✓</span> Remembers your learning level</li>
+          <li><span>✓</span> Available in Urdu & English</li>
+          <li><span>✓</span> Powered by latest AI models</li>
+        </ul>
+        <button class="btn-primary" onclick="document.getElementById('ai-tutor-input').focus()">Try It Now →</button>
+      </div>
+      <div class="tutor-chat">
+        <div class="chat-header">
+          <div class="chat-avatar">
+            <span>🤖</span>
+            <div class="online-dot"></div>
+          </div>
+          <div>
+            <strong>Sajida's AI Tutor</strong>
+            <span class="chat-status">Online · Powered by Claude</span>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            <div class="msg-bubble">
+              👋 Hi! I'm Sajida's AI Tutor. Ask me anything about AI — what is machine learning, how does ChatGPT work, what's the difference between AI and ML... no question is too basic! 🎓
+            </div>
+            <div class="msg-time">Just now</div>
+          </div>
+          <div class="quick-prompts">
+            <button onclick="sendQuickPrompt('What is Artificial Intelligence in simple words?')">What is AI?</button>
+            <button onclick="sendQuickPrompt('Explain Machine Learning like I am 10 years old')">Explain ML simply</button>
+            <button onclick="sendQuickPrompt('How does ChatGPT actually work?')">How does ChatGPT work?</button>
+            <button onclick="sendQuickPrompt('What is the difference between AI, ML and Deep Learning?')">AI vs ML vs DL?</button>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="ai-tutor-input" placeholder="Ask anything about AI..." onkeydown="handleChatKey(event)">
+          <button onclick="sendAIMessage()" id="sendBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE LESSONS ============ -->
+<section class="lessons-section" id="lessons">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Interactive Lessons</span>
+      <h2>Learn by <em>Doing, Not Reading</em></h2>
+      <p>Every lesson has an interactive component — click, explore, and understand</p>
+    </div>
+    <div class="lesson-showcase">
+      <div class="lesson-sidebar">
+        <div class="lesson-item active" onclick="showLesson('ml')">
+          <span class="lesson-num">01</span>
+          <div>
+            <strong>What is Machine Learning?</strong>
+            <span>5 min read</span>
+          </div>
+        </div>
+        <div class="lesson-item" onclick="showLesson('nn')">
+          <span class="lesson-num">02</span>
+          <div>
+            <strong>How Neural Networks Think</strong>
+            <span>8 min read</span>
+          </div>
+        </div>
+        <div class="lesson-item" onclick="showLesson('bias')">
+          <span class="lesson-num">03</span>
+          <div>
+            <strong>Training Data & Bias</strong>
+            <span>6 min read</span>
+          </div>
+        </div>
+        <div class="lesson-item" onclick="showLesson('llm')">
+          <span class="lesson-num">04</span>
+          <div>
+            <strong>How LLMs Generate Text</strong>
+            <span>7 min read</span>
+          </div>
+        </div>
+        <div class="lesson-item" onclick="showLesson('cv')">
+          <span class="lesson-num">05</span>
+          <div>
+            <strong>Computer Vision Basics</strong>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-content" id="lessonContent">
+        <!-- Lesson content rendered by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Test Your Knowledge</span>
+      <h2>Interactive <em>AI Quiz</em></h2>
+      <p>See how well you understand AI concepts with instant explanations</p>
+    </div>
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-progress-wrap">
+          <span id="questionCounter">Question 1 of 8</span>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill" style="width:12.5%"></div>
+          </div>
+        </div>
+        <div class="quiz-score-display">
+          Score: <strong id="quizScore">0</strong>
+        </div>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <!-- Quiz content rendered by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials-section" id="community">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Student Stories</span>
+      <h2>Real Students, <em>Real Results</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p>I was so scared of AI and thought it was only for engineers. After 2 weeks on Learn With Sajida, I can explain neural networks to my friends! The real-life examples are genius.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:hsl(210,70%,60%)">A</div>
+          <div>
+            <strong>Ayesha Malik</strong>
+            <span>Business Student, Lahore</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card featured">
+        <div class="testimonial-quote">"</div>
+        <p>The AI tutor is mind-blowing. I asked about backpropagation at 2am and got the clearest explanation I've ever read. It's like having a PhD friend on call 24/7.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:hsl(150,60%,50%)">Z</div>
+          <div>
+            <strong>Zaid Ahmed</strong>
+            <span>Computer Science, Karachi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p>My daughter (16) finished the ML course in a week. She's now talking about building her own AI project. This platform makes AI accessible to any age!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:hsl(330,60%,60%)">F</div>
+          <div>
+            <strong>Fatima Rizwan</strong>
+            <span>Parent & Teacher, Islamabad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-content">
+      <h2>Ready to Understand the <em>Future</em>?</h2>
+      <p>Join 12,400+ students learning AI the easy way. Free forever, no credit card needed.</p>
+      <button class="btn-hero" onclick="openModal('signup')">
+        <span>Create Free Account</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">⚡ Learn With Sajida</div>
+      <p>Making AI education accessible to every student, everywhere. Clear concepts. Real examples. Zero jargon.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Instagram">◈</a>
+        <a href="#" aria-label="Twitter">✕</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#">AI Fundamentals</a></li>
+        <li><a href="#">Machine Learning</a></li>
+        <li><a href="#">Deep Learning</a></li>
+        <li><a href="#">NLP & ChatGPT</a></li>
+        <li><a href="#">Computer Vision</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">AI Tutor</a></li>
+        <li><a href="#">Practice Quizzes</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Progress Tracker</a></li>
+        <li><a href="#">Certificates</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">About Sajida</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Learn With Sajida · Built with ❤️ for every student who wants to understand AI</p>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ============ LESSON MODAL ============ -->
+<div class="modal-overlay" id="lessonOverlay" onclick="closeLessonModal()">
+  <div class="modal lesson-modal" id="lessonModal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeLessonModal()">✕</button>
+    <div id="lessonModalContent"></div>
+  </div>
+</div>
+
+<!-- ============ NOTIFICATION ============ -->
+<div class="notification" id="notification">
+  <span id="notificationText"></span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
